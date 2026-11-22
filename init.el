@@ -398,6 +398,9 @@ call this function on '* 2025'"
 
 ;;; Installed Packages
 
+(use-package exec-path-from-shell
+  :commands (exec-path-from-shell-initialize))
+
 (use-package org-ql
   ;; Agenda files are loaded from a variable in private
   :after private
