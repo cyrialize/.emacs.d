@@ -493,8 +493,8 @@ call this function on '* 2025'"
     (org-sort)))
 
 (defhydra hydra-org (:hint nil
-		     :pre (setq which-key-inhibit t)
-                     :post (setq which-key-inhibit nil))
+			   :pre (setq which-key-inhibit t)
+			   :post (setq which-key-inhibit nil))
   "
   Movement:             Org:
   _n_: next-line        _i_: hydra-org-insert-task    _a_: hydra-org-sort
@@ -522,8 +522,8 @@ call this function on '* 2025'"
 (global-set-key (kbd "C-x c o") 'hydra-org/body)
 
 (defhydra hydra-org-log (:hint nil
-			 :pre (setq which-key-inhibit t)
-			 :post (setq which-key-inhibit nil))
+			       :pre (setq which-key-inhibit t)
+			       :post (setq which-key-inhibit nil))
   "
   _n_: org-next-visible-heading
   _p_: org-previous-visible-heading
@@ -543,8 +543,8 @@ call this function on '* 2025'"
 (global-set-key (kbd "C-x c l") 'hydra-org-log/body)
 
 (defhydra hydra-spelling (:hint nil
-			  :pre (setq which-key-inhibit t)
-			  :post (setq which-key-inhibit nil))
+				:pre (setq which-key-inhibit t)
+				:post (setq which-key-inhibit nil))
   "
   _n_: jinx-next
   _p_: jinx-previous
@@ -560,8 +560,8 @@ call this function on '* 2025'"
 (global-set-key (kbd "C-x c s") 'hydra-spelling/body)
 
 (defhydra hydra-errors (:hint nil
-		        :pre (setq which-key-inhibit t)
-			:post (setq which-key-inhibit nil))
+		              :pre (setq which-key-inhibit t)
+			      :post (setq which-key-inhibit nil))
 
   "
   _c_: consult-flymake
@@ -848,29 +848,21 @@ call this function on '* 2025'"
 
   :init
 
-  ;; Optionally configure the register formatting. This improves the register
-  ;; preview for `consult-register', `consult-register-load',
-  ;; `consult-register-store' and the Emacs built-ins.
-  (setq register-preview-delay 0.5
-        register-preview-function #'consult-register-format)
-
-  ;; Optionally tweak the register preview window.
-  ;; This adds thin lines, sorting and hides the mode line of the window.
   (advice-add #'register-preview :override #'consult-register-window)
+  (setq register-preview-delay 0.5)
 
-  ;; Use Consult to select xref locations with preview
   (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref)
 
   :config
 
-  ;; https://github.com/minad/consult?tab=readme-ov-file#live-previews
   (consult-customize
    consult-theme :preview-key '(:debounce 0.2 any)
-   consult-ripgrep consult-git-grep consult-grep
+   consult-ripgrep consult-git-grep consult-grep consult-man
    consult-bookmark consult-recent-file consult-xref
-   consult--source-bookmark consult--source-file-register
-   consult--source-recent-file consult--source-project-recent-file
+   consult-source-bookmark consult-source-file-register
+   consult-source-recent-file consult-source-project-recent-file
+   ;; :preview-key "M-."
    :preview-key '(:debounce 0.4 any)))
 
 (use-package consult-dir
