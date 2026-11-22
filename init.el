@@ -78,6 +78,7 @@
 	corfu
 	darcula-theme
 	dashboard
+	diff-hl
 	ef-themes
 	eldoc-box
 	embark
@@ -352,6 +353,7 @@ call this function on '* 2025'"
    (after-init . org-super-agenda-mode)
    (after-init . minions-mode)
    (after-init . global-auto-revert-mode)
+   (after-init . global-diff-hl-mode)
    (prog-mode . display-line-numbers-mode)
    (prog-mode . display-fill-column-indicator-mode)))
 
