@@ -368,6 +368,8 @@ call this function on '* 2025'"
   (org-refile-use-outline-path 'file)
   (org-refile-targets '((private-org-refile-targets :maxlevel . 1)))
   (org-agenda-files private-org-agenda-files)
+  (org-log-done nil)
+  (org-log-repeat nil)
 
   ;; By default this is "B", which can make org-sort confusing as explicitly
   ;; marked tasks with [#B] will not be moved. [#A] is 65, and the default
