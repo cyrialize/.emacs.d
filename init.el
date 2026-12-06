@@ -417,7 +417,7 @@ call this function on '* 2025'"
             (scheduled :to today))
       :title "Due & overdue TODOs"
       :sort '(scheduled)
-      :group '(tags))))
+      :super-groups '((:auto-category t)))))
 
 (use-package org-super-agenda
   ;; Agenda files are loaded from a variable in private
