@@ -8,6 +8,7 @@
 .emacs.d/.backups*
 eln-cache
 elpa
+games*
 ielm-history.eld
 request*
 tramp
